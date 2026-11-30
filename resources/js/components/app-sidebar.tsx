@@ -1,8 +1,15 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import {
+    ArrowLeftRight,
+    ChartNoAxesCombined,
+    HandCoins,
+    LayoutDashboard,
+    Receipt,
+    Settings,
+    Wallet,
+} from 'lucide-react';
+
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
-import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
@@ -14,26 +21,42 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
+const mainNavItems = [
     {
         title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
+        href: '/dashboard',
+        icon: LayoutDashboard,
     },
     {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        title: 'Accounts',
+        href: '/accounts',
+        icon: Wallet,
+    },
+    {
+        title: 'Transactions',
+        href: '/transactions',
+        icon: ArrowLeftRight,
+    },
+    {
+        title: 'Budgets',
+        href: '/budgets',
+        icon: ChartNoAxesCombined,
+    },
+    {
+        title: 'Income',
+        href: '/income',
+        icon: HandCoins,
+    },
+    {
+        title: 'Obligations',
+        href: '/obligations',
+        icon: Receipt,
+    },
+    {
+        title: 'Reports',
+        href: '/reports',
+        icon: ChartNoAxesCombined,
     },
 ];
 
@@ -52,12 +75,49 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent>
-                <NavMain items={mainNavItems} />
+            <SidebarContent className="px-2">
+                <div className="px-2 pb-2 pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Finance
+                </div>
+
+                <SidebarMenu>
+                    {mainNavItems.map((item) => (
+                        <SidebarMenuItem key={item.title}>
+                            <SidebarMenuButton
+                                asChild
+                                tooltip={item.title}
+                                isActive={
+                                    item.href === '/dashboard'
+                                        ? window.location.pathname === '/dashboard'
+                                        : window.location.pathname.startsWith(item.href)
+                                }
+                            >
+                                <Link href={item.href}>
+                                    <item.icon />
+                                    <span>{item.title}</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                </SidebarMenu>
+
+                <div className="px-2 pb-2 pt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Preferences
+                </div>
+
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton asChild tooltip="Settings">
+                            <Link href="/settings/profile">
+                                <Settings />
+                                <span>Settings</span>
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

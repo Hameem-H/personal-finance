@@ -13,9 +13,7 @@ class CreateNewUser implements CreatesNewUsers
     use PasswordValidationRules, ProfileValidationRules;
 
     /**
-     * Validate and create a newly registered user.
-     *
-     * @param  array<string, string>  $input
+     * Validate and create a new user.
      */
     public function create(array $input): User
     {
@@ -26,8 +24,9 @@ class CreateNewUser implements CreatesNewUsers
 
         return User::create([
             'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => $input['password'],
+            'email' => strtolower($input['email']),
+            'password_hash' => $input['password'],
+            'is_active' => true,
         ]);
     }
 }
